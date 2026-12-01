@@ -1,4 +1,7 @@
-# React + Vite
+# findit-app-frontend
+The UI/UX for the Smart Lost &amp; Found Item app
+
+## React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
