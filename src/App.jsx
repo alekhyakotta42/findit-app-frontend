@@ -5,7 +5,7 @@ import ItemForm from "./components/ItemForm";
 function App() {
   return (
     <main>
-      <h1>FindIt</h1>
+      <h1 className="title"> FindIt</h1>
       <ItemForm />
     </main>
   );
