@@ -1,0 +1,15 @@
+
+body{
+    background-color: azure;
+    
+}
+.form-card {
+  background-color: #ffffff;
+  color: black;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
