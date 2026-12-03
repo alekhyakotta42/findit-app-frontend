@@ -45,7 +45,7 @@ function ItemForm() {
     // Card wrapper for styling
     <div className="form-card">
       <form onSubmit={handleSubmit}>
-        <h2>Post a Lost Item</h2>
+        <h2>Post a Item</h2>
 
         {/* Show error message only when errorMessage has text */}
         {errorMessage && <p className="error-message">{errorMessage}</p>}
