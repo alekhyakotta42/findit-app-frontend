@@ -1,21 +1,27 @@
 import { useState } from "react";
 import "./App.css";
 import finditPic from "./assets/findit-pic.png";
+import ItemForm from "./components/ItemForm";
 
 function App() {
   const [showInfo, setShowInfo] = useState(false);
+  const [activeForm, setActiveForm] = useState(null);
 
   function handleLostClick() {
-    alert("Opening Report a Lost Item...");
+    setActiveForm("lost");
   }
 
   function handleFoundClick() {
-    alert("Opening Report a Found Item...");
+    setActiveForm("found");
+  }
+
+  function handleCloseForm() {
+    setActiveForm(null);
   }
 
   function handleLearnMore(event) {
     event.preventDefault();
-    setShowInfo(!showInfo);
+    setShowInfo((prev) => !prev);
   }
 
   return (
@@ -25,38 +31,62 @@ function App() {
       </header>
 
       <main className="main">
-        <img
-          src={finditPic}
-          alt="Community members sharing lost and found boxes"
-          className="findit-image"
-        />
+        {activeForm ? (
+          <section className="form-section">
+            <button
+              type="button"
+              className="back-btn"
+              onClick={handleCloseForm}
+            >
+              &larr; Back to Home
+            </button>
 
-        <div className="button-group">
-          <button type="button" className="lost-btn" onClick={handleLostClick}>
-            Report a Lost Item
-          </button>
+            <ItemForm itemType={activeForm} onClose={handleCloseForm} />
+          </section>
+        ) : (
+          <>
+            <img
+              src={finditPic}
+              alt="Community members sharing lost and found boxes"
+              className="findit-image"
+            />
 
-          <button type="button" className="found-btn" onClick={handleFoundClick}>
-            Report a Found Item
-          </button>
-        </div>
+            <div className="button-group">
+              <button
+                type="button"
+                className="lost-btn"
+                onClick={handleLostClick}
+              >
+                Report a Lost Item
+              </button>
 
-        <p className="tagline">
-          <strong>FindIt:</strong> Smartly connecting lost and found items.
-          <br />
-          Powered by community.{" "}
-          <a href="#learn-more" onClick={handleLearnMore}>
-            {showInfo ? "Hide details." : "Learn more."}
-          </a>
-        </p>
+              <button
+                type="button"
+                className="found-btn"
+                onClick={handleFoundClick}
+              >
+                Report a Found Item
+              </button>
+            </div>
 
-        {showInfo && (
-          <div className="info-box">
-            <p>
-              Report a lost or found item with helpful details so neighbors can
-              reconnect items with their owners quickly.
+            <p className="tagline">
+              <strong>FindIt:</strong> Smartly connecting lost and found items.
+              <br />
+              Powered by community.{" "}
+              <a href="#learn-more" onClick={handleLearnMore}>
+                {showInfo ? "Hide details." : "Learn more."}
+              </a>
             </p>
-          </div>
+
+            {showInfo && (
+              <div className="info-box">
+                <p>
+                  Report a lost or found item with helpful details so neighbors
+                  can reconnect items with their owners quickly.
+                </p>
+              </div>
+            )}
+          </>
         )}
       </main>
 
