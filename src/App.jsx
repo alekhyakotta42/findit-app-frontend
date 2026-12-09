@@ -1,49 +1,93 @@
+
+ 
 import { useState } from "react";
 import "./App.css";
 import finditPic from "./assets/findit-pic.png";
 import ItemForm from "./components/ItemForm";
+import Listings from "./components/Listings";
 
 function App() {
   const [showInfo, setShowInfo] = useState(false);
-  const [activeForm, setActiveForm] = useState(null);
 
-  function handleLostClick() {
-    setActiveForm("lost");
+  // Controls which view is shown: "home", "form", or "listings"
+  const [currentPage, setCurrentPage] = useState("home");
+
+  // Stores "lost" or "found" for the form
+  const [itemType, setItemType] = useState("lost");
+
+  // Stores submitted items for the Listings view
+  const [items, setItems] = useState([]);
+
+  function handleOpenForm(type) {
+    setItemType(type);
+    setCurrentPage("form");
   }
 
-  function handleFoundClick() {
-    setActiveForm("found");
+  function handleGoHome() {
+    setCurrentPage("home");
   }
 
-  function handleCloseForm() {
-    setActiveForm(null);
+  function handleOpenListings() {
+    setCurrentPage("listings");
+  }
+
+  function handleAddItem(newItem) {
+    const itemWithDate = {
+      id: newItem.id,
+      type: newItem.type,
+      title: newItem.title,
+      location: newItem.location,
+      description: newItem.description,
+      image: newItem.image,
+      dateText: "Dec 9, 2026",
+    };
+
+    setItems(function (prevItems) {
+      return [itemWithDate, ...prevItems];
+    });
+
+    setCurrentPage("listings");
   }
 
   function handleLearnMore(event) {
     event.preventDefault();
-    setShowInfo((prev) => !prev);
+    setShowInfo(function (prev) {
+      return !prev;
+    });
   }
 
   return (
     <div className="page">
       <header className="header">
-        <span className="logo">FindIt</span>
+        <span className="logo" onClick={handleGoHome}>
+          FindIt
+        </span>
       </header>
 
       <main className="main">
-        {activeForm ? (
+        {currentPage === "form" && (
           <section className="form-section">
-            <button
-              type="button"
-              className="back-btn"
-              onClick={handleCloseForm}
-            >
+            <button type="button" className="back-btn" onClick={handleGoHome}>
               &larr; Back to Home
             </button>
 
-            <ItemForm itemType={activeForm} onClose={handleCloseForm} />
+            <ItemForm
+              itemType={itemType}
+              onAddItem={handleAddItem}
+              onClose={handleGoHome}
+            />
           </section>
-        ) : (
+        )}
+
+        {currentPage === "listings" && (
+          <Listings
+            items={items}
+            onBackHome={handleGoHome}
+            onOpenForm={handleOpenForm}
+          />
+        )}
+
+        {currentPage === "home" && (
           <>
             <img
               src={finditPic}
@@ -55,7 +99,9 @@ function App() {
               <button
                 type="button"
                 className="lost-btn"
-                onClick={handleLostClick}
+                onClick={function () {
+                  handleOpenForm("lost");
+                }}
               >
                 Report a Lost Item
               </button>
@@ -63,9 +109,19 @@ function App() {
               <button
                 type="button"
                 className="found-btn"
-                onClick={handleFoundClick}
+                onClick={function () {
+                  handleOpenForm("found");
+                }}
               >
                 Report a Found Item
+              </button>
+
+              <button
+                type="button"
+                className="listings-btn"
+                onClick={handleOpenListings}
+              >
+                View Listings ({items.length})
               </button>
             </div>
 
@@ -97,4 +153,5 @@ function App() {
   );
 }
 
-export default App;
+export default App;             
+     
