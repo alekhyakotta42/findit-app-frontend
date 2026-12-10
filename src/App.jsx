@@ -1,6 +1,6 @@
 
  
-import { useState } from "react";
+    import { useState } from "react";
 import "./App.css";
 import finditPic from "./assets/findit-pic.png";
 import ItemForm from "./components/ItemForm";
@@ -9,13 +9,13 @@ import Listings from "./components/Listings";
 function App() {
   const [showInfo, setShowInfo] = useState(false);
 
-  // Controls which view is shown: "home", "form", or "listings"
+  // Controls which view is displayed: "home", "form", or "listings"
   const [currentPage, setCurrentPage] = useState("home");
 
-  // Stores "lost" or "found" for the form
+  // Passes "lost" or "found" to ItemForm
   const [itemType, setItemType] = useState("lost");
 
-  // Stores submitted items for the Listings view
+  // Stores submitted items for the Listings page
   const [items, setItems] = useState([]);
 
   function handleOpenForm(type) {
@@ -46,7 +46,8 @@ function App() {
       return [itemWithDate, ...prevItems];
     });
 
-    setCurrentPage("listings");
+    // Return to the home page after submitting an item
+    setCurrentPage("home");
   }
 
   function handleLearnMore(event) {
@@ -153,5 +154,5 @@ function App() {
   );
 }
 
-export default App;             
+export default App;         
      
