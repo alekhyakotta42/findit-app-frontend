@@ -1,11 +1,28 @@
 import { useState } from "react";
 import "../App.css";
 
+const CATEGORY_LABELS = {
+  personal_items: "Personal Items",
+  bags_and_gear: "Bags & Gear",
+  electronics: "Electronics",
+  keys_and_cards: "Keys & IDs",
+  clothing_and_accessories: "Clothing & Accessories",
+  household_and_school: "Household & School",
+  other: "Other",
+};
+
+function getCategoryLabel(categoryValue) {
+  if (categoryValue && CATEGORY_LABELS[categoryValue]) {
+    return CATEGORY_LABELS[categoryValue];
+  }
+  return CATEGORY_LABELS.other;
+}
+
 function Listings({ items, onBackHome, onOpenForm }) {
   // Filter states: "all", "lost", or "found"
   const [typeFilter, setTypeFilter] = useState("all");
 
-  // "all" or a category value like "bags", "keys", "wallets", "glasses", "electronics", "bottles", "other"
+  // "all" or a category key from CATEGORY_LABELS
   const [categoryFilter, setCategoryFilter] = useState("all");
 
   // Text typed into the search bar
@@ -14,7 +31,6 @@ function Listings({ items, onBackHome, onOpenForm }) {
   // Item currently opened in the details box (or null when closed)
   const [selectedItem, setSelectedItem] = useState(null);
 
-  // Safely use items array if passed in
   let safeItems = [];
   if (items) {
     safeItems = items;
@@ -46,8 +62,10 @@ function Listings({ items, onBackHome, onOpenForm }) {
       return false;
     }
 
-    const itemCategory = item.category ? item.category : "other";
-    if (categoryFilter !== "all" && itemCategory !== categoryFilter) {
+    const categoryKey = item.category ? item.category : "other";
+    const categoryLabel = getCategoryLabel(categoryKey);
+
+    if (categoryFilter !== "all" && categoryKey !== categoryFilter) {
       return false;
     }
 
@@ -61,7 +79,9 @@ function Listings({ items, onBackHome, onOpenForm }) {
     const descriptionMatch = item.description
       .toLowerCase()
       .includes(cleanSearch);
-    const categoryMatch = itemCategory.toLowerCase().includes(cleanSearch);
+    const categoryMatch =
+      categoryKey.toLowerCase().includes(cleanSearch) ||
+      categoryLabel.toLowerCase().includes(cleanSearch);
 
     return titleMatch || locationMatch || descriptionMatch || categoryMatch;
   });
@@ -134,13 +154,17 @@ function Listings({ items, onBackHome, onOpenForm }) {
           }}
         >
           <option value="all">Category</option>
-          <option value="bags">Bags &amp; Backpacks</option>
-          <option value="keys">Keys</option>
-          <option value="wallets">Wallets</option>
-          <option value="glasses">Glasses</option>
-          <option value="electronics">Electronics</option>
-          <option value="bottles">Water Bottles</option>
-          <option value="other">Other</option>
+          <option value="personal_items">{CATEGORY_LABELS.personal_items}</option>
+          <option value="bags_and_gear">{CATEGORY_LABELS.bags_and_gear}</option>
+          <option value="electronics">{CATEGORY_LABELS.electronics}</option>
+          <option value="keys_and_cards">{CATEGORY_LABELS.keys_and_cards}</option>
+          <option value="clothing_and_accessories">
+            {CATEGORY_LABELS.clothing_and_accessories}
+          </option>
+          <option value="household_and_school">
+            {CATEGORY_LABELS.household_and_school}
+          </option>
+          <option value="other">{CATEGORY_LABELS.other}</option>
         </select>
 
         <button
@@ -157,8 +181,7 @@ function Listings({ items, onBackHome, onOpenForm }) {
           <h3>{selectedItem.title}</h3>
           <p>{selectedItem.description}</p>
           <p>
-            <strong>Category:</strong>{" "}
-            {selectedItem.category ? selectedItem.category : "other"}
+            <strong>Category:</strong> {getCategoryLabel(selectedItem.category)}
           </p>
           <p>
             <strong>Location:</strong> {selectedItem.location}
@@ -195,8 +218,6 @@ function Listings({ items, onBackHome, onOpenForm }) {
               dateLabel = item.dateText;
             }
 
-            const itemCategory = item.category ? item.category : "other";
-
             return (
               <article key={item.id} className="listing-card">
                 <div className="listing-image-wrapper">
@@ -215,7 +236,9 @@ function Listings({ items, onBackHome, onOpenForm }) {
                 <div className="listing-body">
                   <h3>{item.title}</h3>
                   <p className="listing-description">{item.description}</p>
-                  <p className="listing-category">Category: {itemCategory}</p>
+                  <p className="listing-category">
+                    Category: {getCategoryLabel(item.category)}
+                  </p>
 
                   <div className="listing-meta">
                     <span>{item.location}</span>
@@ -242,5 +265,3 @@ function Listings({ items, onBackHome, onOpenForm }) {
 }
 
 export default Listings;
-      
-       

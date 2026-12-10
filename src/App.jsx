@@ -1,6 +1,5 @@
 
- 
-    import { useState } from "react";
+ import { useState } from "react";
 import "./App.css";
 import finditPic from "./assets/findit-pic.png";
 import ItemForm from "./components/ItemForm";
@@ -36,6 +35,7 @@ function App() {
       id: newItem.id,
       type: newItem.type,
       title: newItem.title,
+      category: newItem.category ? newItem.category : "other",
       location: newItem.location,
       description: newItem.description,
       image: newItem.image,
@@ -154,5 +154,6 @@ function App() {
   );
 }
 
-export default App;         
-     
+export default App;
+
+ 

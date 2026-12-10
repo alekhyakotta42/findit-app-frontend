@@ -1,9 +1,21 @@
-import { useState } from "react";
+
+ import { useState } from "react";
 import "../App.css";
 
+const CATEGORY_LABELS = {
+  personal_items: "Personal Items",
+  bags_and_gear: "Bags & Gear",
+  electronics: "Electronics",
+  keys_and_cards: "Keys & IDs",
+  clothing_and_accessories: "Clothing & Accessories",
+  household_and_school: "Household & School",
+  other: "Other",
+};
+
 function ItemForm({ itemType, onAddItem, onClose }) {
-  // State for each form field
+  // Controlled input state for each field
   const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("other");
   const [location, setLocation] = useState("");
   const [description, setDescription] = useState("");
   const [image, setImage] = useState("");
@@ -11,7 +23,7 @@ function ItemForm({ itemType, onAddItem, onClose }) {
   // Changing this key forces the file input element to reset
   const [fileInputKey, setFileInputKey] = useState(0);
 
-  // State for showing validation or form messages
+  // Feedback message state
   const [errorMessage, setErrorMessage] = useState("");
 
   // Set heading based on whether the user clicked Lost or Found
@@ -23,6 +35,7 @@ function ItemForm({ itemType, onAddItem, onClose }) {
   // Reset all fields, clear errors, and reset the file input
   function handleClear() {
     setTitle("");
+    setCategory("other");
     setLocation("");
     setDescription("");
     setImage("");
@@ -49,7 +62,7 @@ function ItemForm({ itemType, onAddItem, onClose }) {
     setImage(previewUrl);
   }
 
-  // Check required fields and send the new item up to App.jsx
+  // Validate inputs and pass the new item back up to App.jsx
   function handleSubmit(event) {
     event.preventDefault();
 
@@ -75,6 +88,7 @@ function ItemForm({ itemType, onAddItem, onClose }) {
       id: Date.now(),
       type: currentType,
       title: cleanTitle,
+      category: category,
       location: cleanLocation,
       description: cleanDescription,
       image: image,
@@ -111,6 +125,32 @@ function ItemForm({ itemType, onAddItem, onClose }) {
               }
             }}
           />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="category">Category *</label>
+          <select
+            id="category"
+            value={category}
+            onChange={function (event) {
+              setCategory(event.target.value);
+              if (errorMessage) {
+                setErrorMessage("");
+              }
+            }}
+          >
+            <option value="personal_items">{CATEGORY_LABELS.personal_items}</option>
+            <option value="bags_and_gear">{CATEGORY_LABELS.bags_and_gear}</option>
+            <option value="electronics">{CATEGORY_LABELS.electronics}</option>
+            <option value="keys_and_cards">{CATEGORY_LABELS.keys_and_cards}</option>
+            <option value="clothing_and_accessories">
+              {CATEGORY_LABELS.clothing_and_accessories}
+            </option>
+            <option value="household_and_school">
+              {CATEGORY_LABELS.household_and_school}
+            </option>
+            <option value="other">{CATEGORY_LABELS.other}</option>
+          </select>
         </div>
 
         <div className="form-group">
@@ -181,4 +221,7 @@ function ItemForm({ itemType, onAddItem, onClose }) {
   );
 }
 
-export default ItemForm;
+export default ItemForm;   
+
+   
+       
