@@ -1,0 +1,141 @@
+.form-section {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.form-card {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-top: 14px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.form-card h2 {
+  margin: 0 0 18px;
+  font-size: 1.45rem;
+  color: #273e52;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1f2937;
+  background-color: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #273e52;
+  box-shadow: 0 0 0 3px rgba(39, 62, 82, 0.14);
+}
+
+.form-group textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.error-message {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.preview-wrapper {
+  margin-bottom: 18px;
+}
+
+.form-image-preview {
+  display: block;
+  max-width: 240px;
+  max-height: 180px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.submit-btn {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 8px;
+  background-color: #469c5d;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.submit-btn:hover {
+  background-color: #3b884f;
+  transform: translateY(-1px);
+}
+
+.clear-btn {
+  padding: 11px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #374151;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.clear-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.form-lost .submit-btn {
+  background-color: #ef6c00;
+}
+
+.form-lost .submit-btn:hover {
+  background-color: #dc6200;
+}
+
+.form-found .submit-btn {
+  background-color: #469c5d;
+}
+
+.form-found .submit-btn:hover {
+  background-color: #3b884f;
+}

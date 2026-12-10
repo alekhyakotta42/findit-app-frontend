@@ -1,6 +1,6 @@
 
  import { useState } from "react";
-import "../App.css";
+ import  "./ItemForm.css";
 
 const CATEGORY_LABELS = {
   personal_items: "Personal Items",

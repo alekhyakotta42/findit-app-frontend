@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../App.css";
+import "./Listings.css";
 
 const CATEGORY_LABELS = {
   personal_items: "Personal Items",
@@ -92,18 +92,6 @@ function Listings({ items, onBackHome, onOpenForm }) {
         <button type="button" className="back-btn" onClick={onBackHome}>
           &larr; Back to Home
         </button>
-
-        {onOpenForm && (
-          <button
-            type="button"
-            className="report-item-btn"
-            onClick={function () {
-              onOpenForm("lost");
-            }}
-          >
-            + Report Item
-          </button>
-        )}
       </div>
 
       <h2>Reported Items</h2>
@@ -118,6 +106,19 @@ function Listings({ items, onBackHome, onOpenForm }) {
             setSearchText(event.target.value);
           }}
         />
+
+        <select
+          aria-label="Filter by item status"
+          className="type-select"
+          value={typeFilter}
+          onChange={function (event) {
+            setTypeFilter(event.target.value);
+          }}
+        >
+          <option value="all">All Items</option>
+          <option value="lost">Lost</option>
+          <option value="found">Found</option>
+        </select>
 
         <div className="toggle-group">
           <button
@@ -174,6 +175,18 @@ function Listings({ items, onBackHome, onOpenForm }) {
         >
           Clear Filters
         </button>
+
+        {onOpenForm && (
+          <button
+            type="button"
+            className="report-item-btn"
+            onClick={function () {
+              onOpenForm("lost");
+            }}
+          >
+            + Report Item
+          </button>
+        )}
       </div>
 
       {selectedItem && (
