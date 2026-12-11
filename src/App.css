@@ -188,3 +188,25 @@ body {
   color: #374151;
   background-color: #f3f4f3;
 }
+
+@media (max-width: 640px) {
+  .main {
+    padding: 20px 16px;
+  }
+
+  .findit-image {
+    max-width: 300px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .lost-btn,
+  .found-btn,
+  .listings-btn {
+    width: 100%;
+  }
+}

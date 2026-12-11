@@ -139,3 +139,13 @@
 .form-found .submit-btn:hover {
   background-color: #3b884f;
 }
+
+@media (max-width: 640px) {
+  .form-card {
+    padding: 18px 16px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+}
