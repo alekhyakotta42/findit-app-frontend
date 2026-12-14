@@ -6,7 +6,7 @@
   padding: 0 12px;
 }
 
-.listings-section h2 {
+.listings-section h1 {
   margin: 0 0 14px;
   color: #273e52;
 }
@@ -168,7 +168,7 @@
   flex: 1;
 }
 
-.listing-body h3,
+.listing-body h2,
 .listing-description,
 .listing-category {
   margin: 0;
@@ -236,6 +236,60 @@
   color: #ffffff;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* Full-screen background for the custom remove confirmation box */
+.remove-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.55);
+  padding: 20px;
+}
+
+.remove-modal {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px;
+  color: #1f2937;
+}
+
+.remove-modal h2,
+.remove-modal p {
+  margin-top: 0;
+}
+
+/* Buttons inside the remove confirmation modal */
+.remove-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.remove-confirm-btn,
+.remove-cancel-btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.remove-confirm-btn {
+  border: none;
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.remove-cancel-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1f2937;
 }
 
 /* Claim input form inside details box */

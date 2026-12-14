@@ -1,5 +1,6 @@
 import ActionButton from "./ActionButton";
 import { useLocation } from "react-router-dom";
+import "./Sidebar.css";
 
 // The signed-in navigation menu is kept separate from the public header.
 function Sidebar({
@@ -14,16 +15,16 @@ function Sidebar({
   // Mark the selected page with a clear white background.
   function linkClass(pathName) {
     if (location.pathname === pathName) {
-      return "bg-white text-slate-800";
+      return "sidebar-link-active";
     }
-    return "text-white hover:bg-slate-700";
+    return "";
   }
 
   return (
-    <aside className="w-56 shrink-0 bg-slate-800 p-4 text-white">
-      <h2 className="mb-4 px-3 text-lg font-bold">Dashboard</h2>
+    <aside className="sidebar">
+      <h2 className="sidebar-title">Dashboard</h2>
 
-      <nav className="flex flex-col gap-2" aria-label="Dashboard navigation">
+      <nav className="sidebar-nav" aria-label="Dashboard navigation">
         <ActionButton
           className={linkClass("/")}
           onClick={onOpenHome}

@@ -114,7 +114,7 @@ function ItemForm({ itemType, onAddItem, onGoToListings, onClose }) {
   return (
     <div className="form-card">
       <form onSubmit={handleSubmit}>
-        <h2>{headingText}</h2>
+        <h1>{headingText}</h1>
 
         {errorMessage && <p className="error-message">{errorMessage}</p>}
 

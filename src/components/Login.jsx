@@ -60,7 +60,7 @@ function Login({ onLoginSuccess }) {
           className="login-image"
         />
 
-        <h2>FindIt Login</h2>
+        <h1>FindIt Login</h1>
         <p className="login-subtitle">
           Sign in to report and browse lost &amp; found items.
         </p>

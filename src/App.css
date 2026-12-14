@@ -1,5 +1,3 @@
-@import "tailwindcss";
-
 * {
   box-sizing: border-box;
 }
@@ -15,6 +13,22 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* Side-by-side layout for the dashboard sidebar and page */
+.dashboard-layout {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+}
+
+/* Main page heading shown above dashboard content */
+.page-title {
+  width: 100%;
+  margin: 0 0 18px;
+  color: #273e52;
+  text-align: left;
+  font-size: 1.6rem;
 }
 
 /* Main layout aligned near the top across pages */

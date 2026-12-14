@@ -32,6 +32,8 @@ function Listings({ items, onOpenForm, onClaimItem, onRemoveItem }) {
   const [claimMessage, setClaimMessage] = useState("");
   // Keep track of whether the lost/found choice should be visible.
   const [showReportChoice, setShowReportChoice] = useState(false);
+  // Store the item awaiting remove confirmation in a custom modal.
+  const [itemPendingRemoval, setItemPendingRemoval] = useState(null);
 
   // Start with an empty list if no items are passed in
   let safeItems = [];
@@ -92,17 +94,22 @@ function Listings({ items, onOpenForm, onClaimItem, onRemoveItem }) {
       return;
     }
 
-    const shouldRemove = window.confirm(
-      "Remove \"" + item.title + "\" from the listings?"
-    );
-    if (!shouldRemove) {
+    // Open the custom confirmation box instead of using a browser alert.
+    setItemPendingRemoval(item);
+  }
+
+  // Remove the selected item after the user confirms in the modal.
+  function handleConfirmRemoval() {
+    if (!itemPendingRemoval) {
       return;
     }
 
+    const item = itemPendingRemoval;
     if (onRemoveItem) {
       onRemoveItem(item.id);
     }
 
+    setItemPendingRemoval(null);
     setSelectedItem(null);
   }
 
@@ -160,7 +167,7 @@ function Listings({ items, onOpenForm, onClaimItem, onRemoveItem }) {
 
   return (
     <section className="listings-section">
-      <h2>Reported Items</h2>
+      <h1>Reported Items</h1>
 
       {/* Search and filter controls for the listing list */}
       <div className="filter-toolbar">
@@ -268,9 +275,44 @@ function Listings({ items, onOpenForm, onClaimItem, onRemoveItem }) {
       )}
 
       {/* Show details box only when an item is selected */}
+      {itemPendingRemoval && (
+        <div className="remove-modal-backdrop" role="presentation">
+          {/* Custom modal asks for remove confirmation without a browser alert. */}
+          <div
+            className="remove-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="remove-modal-title"
+          >
+            <h2 id="remove-modal-title">Remove Item?</h2>
+            <p>
+              Remove &quot;{itemPendingRemoval.title}&quot; from the listings?
+            </p>
+            <div className="remove-modal-actions">
+              <button
+                type="button"
+                className="remove-confirm-btn"
+                onClick={handleConfirmRemoval}
+              >
+                Remove
+              </button>
+              <button
+                type="button"
+                className="remove-cancel-btn"
+                onClick={function () {
+                  setItemPendingRemoval(null);
+                }}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {selectedItem && (
         <div className="details-box">
-          <h3>{selectedItem.title}</h3>
+          <h2>{selectedItem.title}</h2>
           {/* Description shows here when View Details is open */}
           <p>{selectedItem.description}</p>
           <p>
@@ -366,7 +408,7 @@ function Listings({ items, onOpenForm, onClaimItem, onRemoveItem }) {
                 </div>
 
                 <div className="listing-body">
-                  <h3>{item.title}</h3>
+                  <h2>{item.title}</h2>
                   {/* Description is hidden on the card until View Details is clicked */}
                   <p className="listing-category">
                     Category: {getCategoryLabel(item.category)}

@@ -3,7 +3,7 @@ function ActionButton({ children, className, onClick, type = "button" }) {
   return (
     <button
       type={type}
-      className={"block w-full rounded-md px-3 py-2 text-left text-sm font-semibold transition " + className}
+      className={"action-button " + className}
       onClick={onClick}
     >
       {children}

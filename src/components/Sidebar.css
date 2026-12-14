@@ -1,0 +1,67 @@
+/* Regular CSS sidebar used after login */
+.sidebar {
+  width: 224px;
+  flex-shrink: 0;
+  background: #273e52;
+  color: #ffffff;
+  padding: 16px;
+}
+
+.sidebar-title {
+  margin: 0 12px 16px;
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-button {
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.action-button:hover {
+  background: #334f67;
+}
+
+.sidebar-link-active {
+  background: #ffffff;
+  color: #273e52;
+}
+
+.sidebar-link-active:hover {
+  background: #ffffff;
+  color: #273e52;
+}
+
+@media (max-width: 640px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .action-button {
+    width: auto;
+  }
+}

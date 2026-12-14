@@ -1,6 +1,44 @@
 # findit-app-frontend
 The UI/UX for the Smart Lost &amp; Found Item app
 
+## Manual Testing Notes
+
+The app was manually tested in a browser while running `npm run dev`.
+
+| Feature tested | Result |
+|---|---|
+| Login form rejects an invalid email | Passed |
+| Login form accepts a valid email and password | Passed |
+| Browser refresh returns to the Login page | Passed |
+| Lost, Found, and Listings routes open correctly | Passed |
+| Lost/Found filters and search show matching listings | Passed |
+| Report form validates required fields | Passed |
+| New listings remain in browser local storage | Passed |
+| Seed listings cannot be removed | Passed |
+| User-created listings can be removed through the modal | Passed |
+| Found-item claims update the item status | Passed |
+| About page opens for logged-in and logged-out users | Passed |
+| Production build and ESLint checks complete | Passed |
+
+## Browser and Route Verification
+
+- The production build completed successfully.
+- The ESLint check completed successfully.
+- Browser routes `/login`, `/listings`, and `/about` returned HTTP 200 from the running Vite server.
+- `/lost` and `/found` are also configured as direct routes.
+- Unknown routes redirect to Login or Home based on login state.
+- Direct protected routes redirect logged-out users to `/login`.
+
+## Debugging Notes
+
+- Fixed BrowserRouter setup so URL pages can load directly.
+- Fixed a sidebar issue on the About route by using the dashboard layout when logged in.
+- Fixed reusable button JSX closing tags found by the build and lint checks.
+- Fixed heading styles after changing page titles to `<h1>`.
+- Replaced browser `confirm()` with a custom modal to avoid native JavaScript alerts.
+- Removed Tailwind utility styling and corrected the sidebar with regular CSS.
+- Used build and lint output to find and resolve JSX, CSS, and unused-code issues.
+
 ## React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

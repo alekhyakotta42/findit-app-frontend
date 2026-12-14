@@ -151,7 +151,7 @@ function App() {
           path="/about"
           element={
             currentUser ? (
-              <div className="flex min-h-0 flex-1">
+              <div className="dashboard-layout">
                 <Sidebar
                   onOpenHome={handleGoHome}
                   onOpenListings={handleOpenListings}
@@ -165,7 +165,7 @@ function App() {
                 <main className="main">
                   <section className="about-page">
                     <div className="about-card">
-                      <h2>About FindIt</h2>
+                      <h1>About FindIt</h1>
                       <p>
                         FindIt helps college and community members report lost items,
                         share found items, and reconnect belongings with their owners.
@@ -183,7 +183,7 @@ function App() {
               <main className="main">
                 <section className="about-page">
                   <div className="about-card">
-                    <h2>About FindIt</h2>
+                    <h1>About FindIt</h1>
                     <p>
                       FindIt helps college and community members report lost items,
                       share found items, and reconnect belongings with their owners.
@@ -204,7 +204,7 @@ function App() {
           path="/"
           element={
             currentUser ? (
-              <div className="flex min-h-0 flex-1">
+              <div className="dashboard-layout">
                 <Sidebar
                   onOpenHome={handleGoHome}
                   onOpenListings={handleOpenListings}
@@ -216,6 +216,7 @@ function App() {
                   }}
                 />
                 <main className="main">
+                  <h1 className="page-title">FindIt Dashboard</h1>
                   <img
                     src={finditPic}
                     alt="Community members sharing lost and found boxes"
@@ -276,7 +277,7 @@ function App() {
           path="/listings"
           element={
             currentUser ? (
-              <div className="flex min-h-0 flex-1">
+              <div className="dashboard-layout">
                 <Sidebar
                   onOpenHome={handleGoHome}
                   onOpenListings={handleOpenListings}
@@ -310,7 +311,7 @@ function App() {
               path={path}
               element={
                 currentUser ? (
-                  <div className="flex min-h-0 flex-1">
+                  <div className="dashboard-layout">
                     <Sidebar
                       onOpenHome={handleGoHome}
                       onOpenListings={handleOpenListings}
