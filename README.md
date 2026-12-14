@@ -38,6 +38,12 @@ The app was manually tested in a browser while running `npm run dev`.
 - No API calls or external network requests are currently required.
 - The app has no known unhandled 404 asset requests.
 
+## Git Workflow Evidence
+
+- Development work is kept in the `feature/core-lost-found` branch.
+- Completed work is merged through pull requests into `main`.
+- Commits use concise descriptions that explain one clear change.
+
 ## Debugging Notes
 
 - Fixed BrowserRouter setup so URL pages can load directly.
