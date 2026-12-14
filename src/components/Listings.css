@@ -30,7 +30,6 @@
 .type-select,
 .category-select,
 .clear-filters-btn,
-.toggle-btn,
 .report-item-btn {
   padding: 8px 12px;
   border-radius: 6px;
@@ -41,28 +40,62 @@
 
 .type-select,
 .category-select,
-.clear-filters-btn,
-.toggle-btn {
+.clear-filters-btn {
   border: 1px solid #cbd5e1;
   background: #ffffff;
   color: #1f2937;
-}
-
-.toggle-group {
-  display: inline-flex;
-  gap: 6px;
-}
-
-.toggle-btn.active {
-  background: #273e52;
-  color: #ffffff;
-  border-color: #273e52;
 }
 
 .report-item-btn {
   border: none;
   background: #469c5d;
   color: #ffffff;
+}
+
+/* Choice box shown after clicking Report Item. */
+.report-choice-box {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 18px;
+}
+
+.report-choice-box p {
+  margin: 0 0 10px;
+  font-weight: 600;
+  color: #273e52;
+}
+
+/* Buttons for choosing lost, found, or cancel. */
+.report-choice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.report-choice-actions button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.report-choice-lost {
+  background: #ef6c00;
+  color: #ffffff;
+}
+
+.report-choice-found {
+  background: #469c5d;
+  color: #ffffff;
+}
+
+.report-choice-cancel {
+  border: 1px solid #cbd5e1 !important;
+  background: #ffffff;
+  color: #1f2937;
 }
 
 /* Details box */
@@ -169,6 +202,63 @@
   border-radius: 8px;
 }
 
+/* Badge shown when a found item is claimed */
+.badge-claimed {
+  margin-left: 6px;
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+/* Row for View Details and Claim Item buttons */
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Claim button styling */
+.claim-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #273e52;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Remove button used only on user-created listings. */
+.remove-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #b91c1c;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Claim input form inside details box */
+.claim-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.claim-form input {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+/* Message after claiming */
+.claim-message {
+  color: #166534;
+  font-weight: 600;
+  margin: 6px 0;
+}
+
 /* Desktop view (768px and up) */
 @media (min-width: 768px) {
   .listings-section {
@@ -193,8 +283,7 @@
   .type-select,
   .category-select,
   .clear-filters-btn,
-  .report-item-btn,
-  .toggle-group {
+  .report-item-btn {
     flex: 1 1 auto;
   }
 }

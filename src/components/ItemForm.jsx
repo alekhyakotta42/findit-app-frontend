@@ -1,6 +1,5 @@
-
- import { useState } from "react";
- import  "./ItemForm.css";
+import { useState } from "react";
+import "./ItemForm.css";
 
 const CATEGORY_LABELS = {
   personal_items: "Personal Items",
@@ -12,28 +11,26 @@ const CATEGORY_LABELS = {
   other: "Other",
 };
 
-function ItemForm({ itemType, onAddItem, onClose }) {
-  // Controlled input state for each field
+function ItemForm({ itemType, onAddItem, onGoToListings, onClose }) {
+  // Store each value entered in the report form.
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("other");
   const [location, setLocation] = useState("");
   const [description, setDescription] = useState("");
   const [image, setImage] = useState("");
 
-  // Changing this key forces the file input element to reset
+  // Changing this key forces the file input to clear after submit/reset
   const [fileInputKey, setFileInputKey] = useState(0);
-
-  // Feedback message state
   const [errorMessage, setErrorMessage] = useState("");
 
-  // Set heading based on whether the user clicked Lost or Found
+  // Switch form heading between Lost and Found
   let headingText = "Report a Lost Item";
   if (itemType === "found") {
     headingText = "Report a Found Item";
   }
 
-  // Reset all fields, clear errors, and reset the file input
   function handleClear() {
+    // Clear every field and reset the file input.
     setTitle("");
     setCategory("other");
     setLocation("");
@@ -45,8 +42,9 @@ function ItemForm({ itemType, onAddItem, onClose }) {
     });
   }
 
-  // Create a temporary preview URL when a photo is chosen
+  // Make a preview for the selected photo.
   function handleImageChange(event) {
+    // Preview the selected photo in the form.
     const chosenFile = event.target.files[0];
 
     if (errorMessage) {
@@ -58,12 +56,17 @@ function ItemForm({ itemType, onAddItem, onClose }) {
       return;
     }
 
-    const previewUrl = URL.createObjectURL(chosenFile);
-    setImage(previewUrl);
+    const reader = new FileReader();
+    // Turn the photo into text so it can be saved in the browser.
+    reader.onload = function () {
+      setImage(reader.result);
+    };
+    reader.readAsDataURL(chosenFile);
   }
 
-  // Validate inputs and pass the new item back up to App.jsx
+  // Validate fields, save the new item, and open Listings
   function handleSubmit(event) {
+    // Check required fields, create the item, and open Listings.
     event.preventDefault();
 
     const cleanTitle = title.trim();
@@ -100,7 +103,10 @@ function ItemForm({ itemType, onAddItem, onClose }) {
 
     handleClear();
 
-    if (onClose) {
+    // Go to Listings page if provided; otherwise fall back to onClose
+    if (onGoToListings) {
+      onGoToListings();
+    } else if (onClose) {
       onClose();
     }
   }
@@ -221,7 +227,4 @@ function ItemForm({ itemType, onAddItem, onClose }) {
   );
 }
 
-export default ItemForm;   
-
-   
-       
+export default ItemForm;

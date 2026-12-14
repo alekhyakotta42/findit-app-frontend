@@ -1,3 +1,4 @@
+/* Shared page colors and font settings */
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -30,6 +31,7 @@
   }
 }
 
+/* Change the color settings when the browser uses dark mode */
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #9ca3af;
@@ -50,10 +52,12 @@
   }
 }
 
+/* Remove the default page margin */
 body {
   margin: 0;
 }
 
+/* Keep the React app inside the main page frame */
 #root {
   width: 1126px;
   max-width: 100%;

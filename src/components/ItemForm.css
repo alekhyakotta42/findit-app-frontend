@@ -1,9 +1,11 @@
+/* Layout for the report form page */
 .form-section {
   max-width: 560px;
   width: 100%;
   margin: 0 auto;
 }
 
+/* White card that contains all report fields */
 .form-card {
   background-color: #ffffff;
   border: 1px solid #d1d5db;
@@ -19,6 +21,7 @@
   color: #273e52;
 }
 
+/* Shared styles for labels and form controls */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -46,6 +49,7 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+/* Highlight text fields while the user is typing */
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
@@ -59,6 +63,7 @@
   resize: vertical;
 }
 
+/* Message shown when required fields are missing */
 .error-message {
   background-color: #fef2f2;
   color: #b91c1c;
@@ -70,6 +75,7 @@
   font-weight: 600;
 }
 
+/* Preview area for an uploaded item photo */
 .preview-wrapper {
   margin-bottom: 18px;
 }
@@ -84,6 +90,7 @@
   border: 1px solid #cbd5e1;
 }
 
+/* Buttons used to submit or clear the form */
 .form-actions {
   display: flex;
   flex-wrap: wrap;
@@ -124,6 +131,7 @@
   background-color: #e2e8f0;
 }
 
+/* Submit button color changes for Lost and Found forms */
 .form-lost .submit-btn {
   background-color: #ef6c00;
 }
@@ -140,6 +148,7 @@
   background-color: #3b884f;
 }
 
+/* Smaller layout used on phones */
 @media (max-width: 640px) {
   .form-card {
     padding: 18px 16px;

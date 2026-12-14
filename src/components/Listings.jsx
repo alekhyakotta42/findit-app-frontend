@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./Listings.css";
 
+// Match category code names to readable labels
 const CATEGORY_LABELS = {
   personal_items: "Personal Items",
   bags_and_gear: "Bags & Gear",
@@ -11,49 +12,119 @@ const CATEGORY_LABELS = {
   other: "Other",
 };
 
+// Return the matching label, or "Other" if missing
 function getCategoryLabel(categoryValue) {
+  // Change a stored category code into a readable name.
   if (categoryValue && CATEGORY_LABELS[categoryValue]) {
     return CATEGORY_LABELS[categoryValue];
   }
   return CATEGORY_LABELS.other;
 }
 
-function Listings({ items, onBackHome, onOpenForm }) {
-  // Filter states: "all", "lost", or "found"
+function Listings({ items, onOpenForm, onClaimItem, onRemoveItem }) {
+  // Store filters, search text, details, claims, and report choice.
   const [typeFilter, setTypeFilter] = useState("all");
-
-  // "all" or a category key from CATEGORY_LABELS
   const [categoryFilter, setCategoryFilter] = useState("all");
-
-  // Text typed into the search bar
   const [searchText, setSearchText] = useState("");
-
-  // Item currently opened in the details box (or null when closed)
   const [selectedItem, setSelectedItem] = useState(null);
+  const [claimedIds, setClaimedIds] = useState([]);
+  const [claimantName, setClaimantName] = useState("");
+  const [claimMessage, setClaimMessage] = useState("");
+  // Keep track of whether the lost/found choice should be visible.
+  const [showReportChoice, setShowReportChoice] = useState(false);
 
+  // Start with an empty list if no items are passed in
   let safeItems = [];
   if (items) {
     safeItems = items;
   }
 
-  // Toggle Lost/Found filter; clicking the active one again resets to "all"
-  function handleToggleFilter(chosenType) {
-    if (typeFilter === chosenType) {
-      setTypeFilter("all");
-    } else {
-      setTypeFilter(chosenType);
+  // True if the item is already marked claimed in data or claimed during this visit
+  function isItemClaimed(item) {
+    // Check saved claim status or a claim made during this visit.
+    if (item.status === "claimed") {
+      return true;
+    }
+    return claimedIds.includes(item.id);
+  }
+
+  // Open the details box and clear old claim text from another item
+  function handleOpenDetails(item) {
+    // Open details and clear old claim messages.
+    setSelectedItem(item);
+    setClaimantName("");
+    setClaimMessage("");
+  }
+
+  // Save the claim only if the user types a non-empty name
+  function handleClaimSubmit(event) {
+    // Save a claim only when the user enters a name.
+    event.preventDefault();
+
+    if (!selectedItem) {
+      return;
+    }
+
+    const cleanName = claimantName.trim();
+
+    if (cleanName === "") {
+      setClaimMessage("Please enter your name before claiming.");
+      return;
+    }
+
+    // Add item id once so it stays claimed
+    if (!claimedIds.includes(selectedItem.id)) {
+      setClaimedIds([...claimedIds, selectedItem.id]);
+    }
+
+    // Remember that this found item was claimed.
+    if (onClaimItem) {
+      onClaimItem(selectedItem.id);
+    }
+
+    setClaimMessage("Claimed by " + cleanName + ".");
+    setClaimantName("");
+  }
+
+  // Ask before removing a user-created item, then remove it from storage.
+  function handleRemoveItem(item) {
+    if (!item || item.isSeed) {
+      return;
+    }
+
+    const shouldRemove = window.confirm(
+      "Remove \"" + item.title + "\" from the listings?"
+    );
+    if (!shouldRemove) {
+      return;
+    }
+
+    if (onRemoveItem) {
+      onRemoveItem(item.id);
+    }
+
+    setSelectedItem(null);
+  }
+
+  // Open the form for the item type the user chooses.
+  function handleChooseReportType(type) {
+    setShowReportChoice(false);
+    if (onOpenForm) {
+      onOpenForm(type);
     }
   }
 
-  // Reset search, type, and category filters back to default
+  // Reset all filters and search text back to default
   function handleResetFilters() {
+    // Clear the search and both listing filters.
     setSearchText("");
     setTypeFilter("all");
     setCategoryFilter("all");
   }
 
-  // Filter items by type, category, and search text
+  // Keep only items that match type, category, and search text
   const visibleItems = safeItems.filter(function (item) {
+    // Keep an item only when it matches every active filter.
     if (typeFilter === "lost" && item.type !== "lost") {
       return false;
     }
@@ -74,6 +145,7 @@ function Listings({ items, onBackHome, onOpenForm }) {
       return true;
     }
 
+    // Match search text against title, location, description, or category
     const titleMatch = item.title.toLowerCase().includes(cleanSearch);
     const locationMatch = item.location.toLowerCase().includes(cleanSearch);
     const descriptionMatch = item.description
@@ -88,14 +160,9 @@ function Listings({ items, onBackHome, onOpenForm }) {
 
   return (
     <section className="listings-section">
-      <div className="listings-top-bar">
-        <button type="button" className="back-btn" onClick={onBackHome}>
-          &larr; Back to Home
-        </button>
-      </div>
-
       <h2>Reported Items</h2>
 
+      {/* Search and filter controls for the listing list */}
       <div className="filter-toolbar">
         <input
           type="text"
@@ -119,32 +186,6 @@ function Listings({ items, onBackHome, onOpenForm }) {
           <option value="lost">Lost</option>
           <option value="found">Found</option>
         </select>
-
-        <div className="toggle-group">
-          <button
-            type="button"
-            className={
-              typeFilter === "lost" ? "toggle-btn active" : "toggle-btn"
-            }
-            onClick={function () {
-              handleToggleFilter("lost");
-            }}
-          >
-            Lost
-          </button>
-
-          <button
-            type="button"
-            className={
-              typeFilter === "found" ? "toggle-btn active" : "toggle-btn"
-            }
-            onClick={function () {
-              handleToggleFilter("found");
-            }}
-          >
-            Found
-          </button>
-        </div>
 
         <select
           aria-label="Filter by category"
@@ -181,7 +222,8 @@ function Listings({ items, onBackHome, onOpenForm }) {
             type="button"
             className="report-item-btn"
             onClick={function () {
-              onOpenForm("lost");
+              // Show the lost/found choice instead of always opening lost.
+              setShowReportChoice(true);
             }}
           >
             + Report Item
@@ -189,9 +231,47 @@ function Listings({ items, onBackHome, onOpenForm }) {
         )}
       </div>
 
+      {/* Let the user choose which report form to open. */}
+      {showReportChoice && (
+        <div className="report-choice-box" role="dialog" aria-label="Choose report type">
+          <p>What would you like to report?</p>
+          <div className="report-choice-actions">
+            <button
+              type="button"
+              className="report-choice-lost"
+              onClick={function () {
+                handleChooseReportType("lost");
+              }}
+            >
+              Lost Item
+            </button>
+            <button
+              type="button"
+              className="report-choice-found"
+              onClick={function () {
+                handleChooseReportType("found");
+              }}
+            >
+              Found Item
+            </button>
+            <button
+              type="button"
+              className="report-choice-cancel"
+              onClick={function () {
+                setShowReportChoice(false);
+              }}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Show details box only when an item is selected */}
       {selectedItem && (
         <div className="details-box">
           <h3>{selectedItem.title}</h3>
+          {/* Description shows here when View Details is open */}
           <p>{selectedItem.description}</p>
           <p>
             <strong>Category:</strong> {getCategoryLabel(selectedItem.category)}
@@ -199,10 +279,41 @@ function Listings({ items, onBackHome, onOpenForm }) {
           <p>
             <strong>Location:</strong> {selectedItem.location}
           </p>
+
+          {/* Show claim status for found items */}
+          {selectedItem.type === "found" && (
+            <p>
+              <strong>Status:</strong>{" "}
+              {isItemClaimed(selectedItem) ? "Claimed" : "Available"}
+            </p>
+          )}
+
+          {/* Show claim form only if the found item is not claimed yet */}
+          {selectedItem.type === "found" && !isItemClaimed(selectedItem) && (
+            <form onSubmit={handleClaimSubmit} className="claim-form">
+              <label htmlFor="claimantName">Your Name to Claim:</label>
+              <input
+                id="claimantName"
+                type="text"
+                placeholder="Enter your name"
+                value={claimantName}
+                onChange={function (event) {
+                  setClaimantName(event.target.value);
+                }}
+              />
+              <button type="submit" className="claim-btn">
+                Confirm Claim
+              </button>
+            </form>
+          )}
+
+          {claimMessage && <p className="claim-message">{claimMessage}</p>}
+
           <button
             type="button"
             onClick={function () {
               setSelectedItem(null);
+              setClaimMessage("");
             }}
           >
             Close Details
@@ -220,8 +331,11 @@ function Listings({ items, onBackHome, onOpenForm }) {
           {visibleItems.map(function (item) {
             let badgeText = "LOST";
             let badgeClass = "badge badge-lost";
+            const isFoundItem = item.type === "found";
+            const itemClaimed = isItemClaimed(item);
 
-            if (item.type === "found") {
+            // Switch badge label and color if the item is found
+            if (isFoundItem) {
               badgeText = "FOUND";
               badgeClass = "badge badge-found";
             }
@@ -244,11 +358,16 @@ function Listings({ items, onBackHome, onOpenForm }) {
                     <div className="listing-placeholder">No Image</div>
                   )}
                   <span className={badgeClass}>{badgeText}</span>
+
+                  {/* Show CLAIMED badge once a found item is claimed */}
+                  {isFoundItem && itemClaimed && (
+                    <span className="badge badge-claimed">CLAIMED</span>
+                  )}
                 </div>
 
                 <div className="listing-body">
                   <h3>{item.title}</h3>
-                  <p className="listing-description">{item.description}</p>
+                  {/* Description is hidden on the card until View Details is clicked */}
                   <p className="listing-category">
                     Category: {getCategoryLabel(item.category)}
                   </p>
@@ -258,15 +377,43 @@ function Listings({ items, onBackHome, onOpenForm }) {
                     {dateLabel && <span>{dateLabel}</span>}
                   </div>
 
-                  <button
-                    type="button"
-                    className="details-btn"
-                    onClick={function () {
-                      setSelectedItem(item);
-                    }}
-                  >
-                    View Details
-                  </button>
+                  <div className="card-actions">
+                    <button
+                      type="button"
+                      className="details-btn"
+                      onClick={function () {
+                        handleOpenDetails(item);
+                      }}
+                    >
+                      View Details
+                    </button>
+
+                    {/* Hide Claim Item once the found item is claimed */}
+                    {isFoundItem && !itemClaimed && (
+                      <button
+                        type="button"
+                        className="claim-btn"
+                        onClick={function () {
+                          handleOpenDetails(item);
+                        }}
+                      >
+                        Claim Item
+                      </button>
+                    )}
+
+                    {/* Only user-created items get a Remove button. */}
+                    {!item.isSeed && (
+                      <button
+                        type="button"
+                        className="remove-btn"
+                        onClick={function () {
+                          handleRemoveItem(item);
+                        }}
+                      >
+                        Remove Item
+                      </button>
+                    )}
+                  </div>
                 </div>
               </article>
             );

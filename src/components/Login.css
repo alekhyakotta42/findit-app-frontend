@@ -1,0 +1,153 @@
+/* Page layout for the login screen */
+.login-page {
+  box-sizing: border-box;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.login-top-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #334155;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* Optional screen-style button area */
+.toggle-screen-btn {
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* White card that holds the login form */
+.login-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 26px 24px;
+}
+
+/* Image shown at the top of the login card */
+.login-image {
+  display: block;
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.login-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+}
+
+.login-subtitle {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: #475569;
+}
+
+/* Layout for the login fields */
+.login-form,
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-form {
+  gap: 14px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-group input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+/* Password field with a Show or Hide button */
+.password-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-box input {
+  padding-right: 54px;
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+
+/* Login error text and submit button */
+.login-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #273e52;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Mobile view when user clicks the toggle button */
+.login-page.mobile-preview {
+  max-width: 360px;
+  padding: 12px 10px;
+}
+
+.login-page.mobile-preview .login-card {
+  padding: 16px 14px;
+}
+
+.login-page.mobile-preview .login-image {
+  height: 135px;
+}
+
+.login-page.mobile-preview .login-card h2 {
+  font-size: 1.2rem;
+}
