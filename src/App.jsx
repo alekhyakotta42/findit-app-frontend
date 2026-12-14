@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import "./App.css";
-import finditPic from "./assets/findit-pic.png";
 import Login from "./components/Login";
 import ItemForm from "./components/ItemForm";
 import Listings from "./components/Listings";
 import Header from "./components/Header";
-import Sidebar from "./components/Sidebar";
+import DashboardLayout from "./components/DashboardLayout";
+import AboutPage from "./components/AboutPage";
+import HomePage from "./components/HomePage";
 import { loadListings, saveListings } from "./services/listingsStorage";
 
 function getCurrentDateLabel() {
@@ -151,51 +152,20 @@ function App() {
           path="/about"
           element={
             currentUser ? (
-              <div className="dashboard-layout">
-                <Sidebar
-                  onOpenHome={handleGoHome}
-                  onOpenListings={handleOpenListings}
-                  onOpenLost={function () {
-                    handleOpenReport("lost");
-                  }}
-                  onOpenFound={function () {
-                    handleOpenReport("found");
-                  }}
-                />
-                <main className="main">
-                  <section className="about-page">
-                    <div className="about-card">
-                      <h1>About FindIt</h1>
-                      <p>
-                        FindIt helps college and community members report lost items,
-                        share found items, and reconnect belongings with their owners.
-                      </p>
-                      <p>
-                        Users can browse listings, filter by item status or category,
-                        add a report, claim an available found item, or remove their
-                        own reported item.
-                      </p>
-                    </div>
-                  </section>
-                </main>
-              </div>
+              <DashboardLayout
+                onOpenHome={handleGoHome}
+                onOpenListings={handleOpenListings}
+                onOpenLost={function () {
+                  handleOpenReport("lost");
+                }}
+                onOpenFound={function () {
+                  handleOpenReport("found");
+                }}
+              >
+                <AboutPage />
+              </DashboardLayout>
             ) : (
-              <main className="main">
-                <section className="about-page">
-                  <div className="about-card">
-                    <h1>About FindIt</h1>
-                    <p>
-                      FindIt helps college and community members report lost items,
-                      share found items, and reconnect belongings with their owners.
-                    </p>
-                    <p>
-                      Users can browse listings, filter by item status or category,
-                      add a report, claim an available found item, or remove their
-                      own reported item.
-                    </p>
-                  </div>
-                </section>
-              </main>
+              <AboutPage />
             )
           }
         />
@@ -204,69 +174,29 @@ function App() {
           path="/"
           element={
             currentUser ? (
-              <div className="dashboard-layout">
-                <Sidebar
-                  onOpenHome={handleGoHome}
-                  onOpenListings={handleOpenListings}
+              <DashboardLayout
+                onOpenHome={handleGoHome}
+                onOpenListings={handleOpenListings}
+                onOpenLost={function () {
+                  handleOpenReport("lost");
+                }}
+                onOpenFound={function () {
+                  handleOpenReport("found");
+                }}
+              >
+                <HomePage
+                  itemCount={items.length}
+                  showInfo={showInfo}
                   onOpenLost={function () {
-                    handleOpenReport("lost");
+                    handleOpenForm("lost");
                   }}
                   onOpenFound={function () {
-                    handleOpenReport("found");
+                    handleOpenForm("found");
                   }}
+                  onOpenListings={handleOpenListings}
+                  onToggleInfo={handleLearnMore}
                 />
-                <main className="main">
-                  <h1 className="page-title">FindIt Dashboard</h1>
-                  <img
-                    src={finditPic}
-                    alt="Community members sharing lost and found boxes"
-                    className="findit-image"
-                  />
-                  <div className="button-group">
-                    <button
-                      type="button"
-                      className="lost-btn"
-                      onClick={function () {
-                        handleOpenForm("lost");
-                      }}
-                    >
-                      Report a Lost Item
-                    </button>
-                    <button
-                      type="button"
-                      className="found-btn"
-                      onClick={function () {
-                        handleOpenForm("found");
-                      }}
-                    >
-                      Report a Found Item
-                    </button>
-                    <button
-                      type="button"
-                      className="listings-btn"
-                      onClick={handleOpenListings}
-                    >
-                      View Listings ({items.length})
-                    </button>
-                  </div>
-                  <p className="tagline">
-                    <strong>FindIt:</strong> Smartly connecting lost and found items.
-                    <br />
-                    Powered by community.{" "}
-                    <a href="#learn-more" onClick={handleLearnMore}>
-                      {showInfo ? "Hide details." : "Learn more."}
-                    </a>
-                  </p>
-                  {showInfo && (
-                    <div className="info-box">
-                      <p>
-                        Report a lost or found item with helpful details so neighbors
-                        can reconnect items with their owners quickly.
-                      </p>
-                    </div>
-                  )}
-                </main>
-              </div>
+              </DashboardLayout>
             ) : (
               <Navigate to="/login" replace />
             )
@@ -277,17 +207,16 @@ function App() {
           path="/listings"
           element={
             currentUser ? (
-              <div className="dashboard-layout">
-                <Sidebar
-                  onOpenHome={handleGoHome}
-                  onOpenListings={handleOpenListings}
-                  onOpenLost={function () {
-                    handleOpenReport("lost");
-                  }}
-                  onOpenFound={function () {
-                    handleOpenReport("found");
-                  }}
-                />
+              <DashboardLayout
+                onOpenHome={handleGoHome}
+                onOpenListings={handleOpenListings}
+                onOpenLost={function () {
+                  handleOpenReport("lost");
+                }}
+                onOpenFound={function () {
+                  handleOpenReport("found");
+                }}
+              >
                 <main className="main">
                   <Listings
                     items={items}
@@ -296,7 +225,7 @@ function App() {
                     onRemoveItem={handleRemoveItem}
                   />
                 </main>
-              </div>
+              </DashboardLayout>
             ) : (
               <Navigate to="/login" replace />
             )
@@ -311,17 +240,16 @@ function App() {
               path={path}
               element={
                 currentUser ? (
-                  <div className="dashboard-layout">
-                    <Sidebar
-                      onOpenHome={handleGoHome}
-                      onOpenListings={handleOpenListings}
-                      onOpenLost={function () {
-                        handleOpenReport("lost");
-                      }}
-                      onOpenFound={function () {
-                        handleOpenReport("found");
-                      }}
-                    />
+                  <DashboardLayout
+                    onOpenHome={handleGoHome}
+                    onOpenListings={handleOpenListings}
+                    onOpenLost={function () {
+                      handleOpenReport("lost");
+                    }}
+                    onOpenFound={function () {
+                      handleOpenReport("found");
+                    }}
+                  >
                     <main className="main">
                       <section className="form-section">
                         <ItemForm
@@ -332,7 +260,7 @@ function App() {
                         />
                       </section>
                     </main>
-                  </div>
+                  </DashboardLayout>
                 ) : (
                   <Navigate to="/login" replace />
                 )

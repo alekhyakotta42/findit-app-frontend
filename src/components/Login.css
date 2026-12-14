@@ -14,14 +14,6 @@
   margin-bottom: 12px;
 }
 
-.back-btn {
-  background: none;
-  border: none;
-  color: #334155;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
 /* Optional screen-style button area */
 .toggle-screen-btn {
   padding: 6px 10px;

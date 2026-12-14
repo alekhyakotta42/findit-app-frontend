@@ -65,8 +65,7 @@ body {
 
 .lost-btn,
 .found-btn,
-.listings-btn,
-.back-btn {
+.listings-btn {
   padding: 15px 30px;
   border-radius: 10px;
   font-size: 1.15rem;
@@ -113,20 +112,6 @@ body {
 }
 
 .listings-btn:hover {
-  background-color: #e2e8f0;
-}
-
-.back-btn {
-  background-color: #ffffff;
-  color: #1f2937;
-  border: 1px solid #cbd5e1;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 9px 16px;
-  border-radius: 8px;
-}
-
-.back-btn:hover {
   background-color: #e2e8f0;
 }
 

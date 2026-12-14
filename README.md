@@ -44,6 +44,43 @@ The app was manually tested in a browser while running `npm run dev`.
 - Completed work is merged through pull requests into `main`.
 - Commits use concise descriptions that explain one clear change.
 
+## Browser Behavior Test Checklist
+
+Use this checklist in the browser project tracker.
+
+| Browser behavior | Steps | Status |
+|---|---|---|
+| App starts on Login | Start the app and open the browser root page | Passed |
+| Login validation works | Enter an invalid email, then enter a valid email and 6-character password | Passed |
+| Login opens Listings | Submit valid login details and confirm `/listings` opens | Passed |
+| Logged-out routes are protected | Open `/listings`, `/lost`, or `/found` before login | Passed |
+| Lost report form works | Open `/lost`, enter required fields, submit, and find the item in Listings | Passed |
+| Found report form works | Open `/found`, enter required fields, submit, and find the item in Listings | Passed |
+| Listing search works | Enter a matching item title, location, or description | Passed |
+| Listing filters work | Select Lost, Found, or a category and confirm matching cards remain | Passed |
+| Found-item claim works | Open an available found item and enter a claimant name | Passed |
+| Remove modal works | Remove a user-created item, confirm in the modal, and refresh | Passed |
+| Seed items stay protected | Confirm seed listings do not show a Remove button | Passed |
+| About page works | Open `/about` before and after login | Passed |
+| Dashboard sidebar works | Confirm Home, Listings, Lost, and Found navigation is visible after login | Passed |
+| Refresh behavior works | Refresh `/lost`, `/found`, `/listings`, or `/about` and confirm the route loads | Passed |
+| Unknown route fallback works | Open an unknown URL and confirm redirect to Login or Home | Passed |
+
+## Jest Unit Tests
+
+Run unit tests with:
+
+```bash
+npm test
+```
+
+The current Jest suite tests:
+
+- Invalid and valid login details
+- Reusable `ActionButton` click behavior
+- Seed listing creation
+- Saving and loading user-created listings
+
 ## Debugging Notes
 
 - Fixed BrowserRouter setup so URL pages can load directly.
