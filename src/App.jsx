@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import "./App.css";
 import finditPic from "./assets/findit-pic.png";
 import Login from "./components/Login";
@@ -19,14 +20,13 @@ function getCurrentDateLabel() {
 }
 
 function App() {
+  // useNavigate opens each page through a real browser URL.
+  const navigate = useNavigate();
+
   // These values control which screen and user details are shown.
   const [showInfo, setShowInfo] = useState(false);
-  // Start the app at Login whenever the page loads or the app restarts.
-  const [currentPage, setCurrentPage] = useState("login");
   // Keep the simple frontend-only login text after a successful login.
   const [currentUser, setCurrentUser] = useState(null);
-  // Remember which report form to show while the app stays open.
-  const [itemType, setItemType] = useState("lost");
   const [items, setItems] = useState(function () {
     return loadListings();
   });
@@ -39,40 +39,38 @@ function App() {
   function handleLoginSuccess(userData) {
     // Save the login details and open Listings as the dashboard start page.
     setCurrentUser(userData);
-    setCurrentPage("listings");
+    navigate("/listings", { replace: true });
   }
 
   // Clear signed-in user and return to the landing/login screen
   function handleSignOut() {
     setCurrentUser(null);
     setShowInfo(false);
-    setCurrentPage("login");
-    setItemType("lost");
+    navigate("/login", { replace: true });
   }
 
   function handleOpenForm(type) {
-    // Remember lost or found, then open the matching form.
-    setItemType(type);
-    setCurrentPage("form");
+    // Open the matching route for Lost or Found.
+    navigate(type === "found" ? "/found" : "/lost");
   }
 
   function handleGoHome() {
     // Visitors return to Login; signed-in users return to Home.
     if (currentUser) {
-      setCurrentPage("home");
+      navigate("/");
     } else {
-      setCurrentPage("login");
+      navigate("/login");
     }
   }
 
   function handleOpenListings() {
     // Open the page that shows all listings.
-    setCurrentPage("listings");
+    navigate("/listings");
   }
 
   function handleOpenAbout() {
     // Open the separate page that explains FindIt.
-    setCurrentPage("about");
+    navigate("/about");
   }
 
   // Open Lost or Found from the dashboard menu.
@@ -143,142 +141,214 @@ function App() {
         onSignOut={handleSignOut}
       />
 
-      {currentUser ? (
-        // Signed-in pages use a dashboard layout with a left sidebar.
-        <div className="flex min-h-0 flex-1">
-          <Sidebar
-            currentPage={currentPage === "form" ? itemType : currentPage}
-            onOpenHome={handleGoHome}
-            onOpenListings={handleOpenListings}
-            onOpenLost={function () {
-              handleOpenReport("lost");
-            }}
-            onOpenFound={function () {
-              handleOpenReport("found");
-            }}
-          />
+      <Routes>
+        <Route
+          path="/login"
+          element={<Login onLoginSuccess={handleLoginSuccess} />}
+        />
 
-          <main className="main">
-            {currentPage === "form" && (
-              <section className="form-section">
-                <ItemForm
-                  itemType={itemType}
-                  onAddItem={handleAddItem}
-                  onGoToListings={handleOpenListings}
-                  onClose={handleGoHome}
+        <Route
+          path="/about"
+          element={
+            currentUser ? (
+              <div className="flex min-h-0 flex-1">
+                <Sidebar
+                  onOpenHome={handleGoHome}
+                  onOpenListings={handleOpenListings}
+                  onOpenLost={function () {
+                    handleOpenReport("lost");
+                  }}
+                  onOpenFound={function () {
+                    handleOpenReport("found");
+                  }}
                 />
-              </section>
-            )}
-
-            {currentPage === "listings" && (
-              <Listings
-                items={items}
-                onOpenForm={handleOpenForm}
-                onClaimItem={handleClaimItem}
-                onRemoveItem={handleRemoveItem}
-              />
-            )}
-
-            {currentPage === "about" && (
-              <section className="about-page">
-                <div className="about-card">
-                  <h2>About FindIt</h2>
-                  <p>
-                    FindIt helps college and community members report lost items,
-                    share found items, and reconnect belongings with their owners.
-                  </p>
-                  <p>
-                    Users can browse listings, filter by item status or category,
-                    add a report, claim an available found item, or remove their
-                    own reported item.
-                  </p>
-                </div>
-              </section>
-            )}
-
-            {currentPage === "home" && (
-              <>
-                <img
-                  src={finditPic}
-                  alt="Community members sharing lost and found boxes"
-                  className="findit-image"
-                />
-
-                <div className="button-group">
-                  <button
-                    type="button"
-                    className="lost-btn"
-                    onClick={function () {
-                      handleOpenForm("lost");
-                    }}
-                  >
-                    Report a Lost Item
-                  </button>
-
-                  <button
-                    type="button"
-                    className="found-btn"
-                    onClick={function () {
-                      handleOpenForm("found");
-                    }}
-                  >
-                    Report a Found Item
-                  </button>
-
-                  <button
-                    type="button"
-                    className="listings-btn"
-                    onClick={handleOpenListings}
-                  >
-                    View Listings ({items.length})
-                  </button>
-                </div>
-
-                <p className="tagline">
-                  <strong>FindIt:</strong> Smartly connecting lost and found items.
-                  <br />
-                  Powered by community.{" "}
-                  <a href="#learn-more" onClick={handleLearnMore}>
-                    {showInfo ? "Hide details." : "Learn more."}
-                  </a>
-                </p>
-
-                {showInfo && (
-                  <div className="info-box">
+                <main className="main">
+                  <section className="about-page">
+                    <div className="about-card">
+                      <h2>About FindIt</h2>
+                      <p>
+                        FindIt helps college and community members report lost items,
+                        share found items, and reconnect belongings with their owners.
+                      </p>
+                      <p>
+                        Users can browse listings, filter by item status or category,
+                        add a report, claim an available found item, or remove their
+                        own reported item.
+                      </p>
+                    </div>
+                  </section>
+                </main>
+              </div>
+            ) : (
+              <main className="main">
+                <section className="about-page">
+                  <div className="about-card">
+                    <h2>About FindIt</h2>
                     <p>
-                      Report a lost or found item with helpful details so neighbors
-                      can reconnect items with their owners quickly.
+                      FindIt helps college and community members report lost items,
+                      share found items, and reconnect belongings with their owners.
+                    </p>
+                    <p>
+                      Users can browse listings, filter by item status or category,
+                      add a report, claim an available found item, or remove their
+                      own reported item.
                     </p>
                   </div>
-                )}
-              </>
-            )}
-          </main>
-        </div>
-      ) : (
-        <main className="main">
-          {currentPage === "login" && (
-            <Login onLoginSuccess={handleLoginSuccess} />
-          )}
+                </section>
+              </main>
+            )
+          }
+        />
 
-          {currentPage === "about" && (
-            <section className="about-page">
-              <div className="about-card">
-                <h2>About FindIt</h2>
-                <p>
-                  FindIt helps college and community members report lost items,
-                  share found items, and reconnect belongings with their owners.
-                </p>
-                <p>
-                  Users can browse listings, filter by item status or category,
-                  add a report, claim an available found item, or remove their
-                  own reported item.
-                </p>
+        <Route
+          path="/"
+          element={
+            currentUser ? (
+              <div className="flex min-h-0 flex-1">
+                <Sidebar
+                  onOpenHome={handleGoHome}
+                  onOpenListings={handleOpenListings}
+                  onOpenLost={function () {
+                    handleOpenReport("lost");
+                  }}
+                  onOpenFound={function () {
+                    handleOpenReport("found");
+                  }}
+                />
+                <main className="main">
+                  <img
+                    src={finditPic}
+                    alt="Community members sharing lost and found boxes"
+                    className="findit-image"
+                  />
+                  <div className="button-group">
+                    <button
+                      type="button"
+                      className="lost-btn"
+                      onClick={function () {
+                        handleOpenForm("lost");
+                      }}
+                    >
+                      Report a Lost Item
+                    </button>
+                    <button
+                      type="button"
+                      className="found-btn"
+                      onClick={function () {
+                        handleOpenForm("found");
+                      }}
+                    >
+                      Report a Found Item
+                    </button>
+                    <button
+                      type="button"
+                      className="listings-btn"
+                      onClick={handleOpenListings}
+                    >
+                      View Listings ({items.length})
+                    </button>
+                  </div>
+                  <p className="tagline">
+                    <strong>FindIt:</strong> Smartly connecting lost and found items.
+                    <br />
+                    Powered by community.{" "}
+                    <a href="#learn-more" onClick={handleLearnMore}>
+                      {showInfo ? "Hide details." : "Learn more."}
+                    </a>
+                  </p>
+                  {showInfo && (
+                    <div className="info-box">
+                      <p>
+                        Report a lost or found item with helpful details so neighbors
+                        can reconnect items with their owners quickly.
+                      </p>
+                    </div>
+                  )}
+                </main>
               </div>
-            </section>
-          )}
-        </main>
-      )}
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        <Route
+          path="/listings"
+          element={
+            currentUser ? (
+              <div className="flex min-h-0 flex-1">
+                <Sidebar
+                  onOpenHome={handleGoHome}
+                  onOpenListings={handleOpenListings}
+                  onOpenLost={function () {
+                    handleOpenReport("lost");
+                  }}
+                  onOpenFound={function () {
+                    handleOpenReport("found");
+                  }}
+                />
+                <main className="main">
+                  <Listings
+                    items={items}
+                    onOpenForm={handleOpenForm}
+                    onClaimItem={handleClaimItem}
+                    onRemoveItem={handleRemoveItem}
+                  />
+                </main>
+              </div>
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        {["/lost", "/found"].map(function (path) {
+          const formType = path === "/found" ? "found" : "lost";
+          return (
+            <Route
+              key={path}
+              path={path}
+              element={
+                currentUser ? (
+                  <div className="flex min-h-0 flex-1">
+                    <Sidebar
+                      onOpenHome={handleGoHome}
+                      onOpenListings={handleOpenListings}
+                      onOpenLost={function () {
+                        handleOpenReport("lost");
+                      }}
+                      onOpenFound={function () {
+                        handleOpenReport("found");
+                      }}
+                    />
+                    <main className="main">
+                      <section className="form-section">
+                        <ItemForm
+                          itemType={formType}
+                          onAddItem={handleAddItem}
+                          onGoToListings={handleOpenListings}
+                          onClose={handleGoHome}
+                        />
+                      </section>
+                    </main>
+                  </div>
+                ) : (
+                  <Navigate to="/login" replace />
+                )
+              }
+            />
+          );
+        })}
+
+        <Route
+          path="/form"
+          element={<Navigate to="/lost" replace />}
+        />
+        <Route
+          path="*"
+          element={<Navigate to={currentUser ? "/" : "/login"} replace />}
+        />
+      </Routes>
 
       <footer className="footer">
         <p>&copy; 2026 FindIt. Designed with care in O&apos;Fallon.</p>
