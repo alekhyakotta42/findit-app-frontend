@@ -29,6 +29,15 @@ The app was manually tested in a browser while running `npm run dev`.
 - Unknown routes redirect to Login or Home based on login state.
 - Direct protected routes redirect logged-out users to `/login`.
 
+## Runtime and 404 Verification
+
+- No JavaScript runtime throws were found during build and route review.
+- Unknown routes use a React Router fallback route instead of showing a 404 page.
+- Logged-out users are redirected to `/login` on protected routes.
+- Listing storage uses caught error handling for browser storage failures.
+- No API calls or external network requests are currently required.
+- The app has no known unhandled 404 asset requests.
+
 ## Debugging Notes
 
 - Fixed BrowserRouter setup so URL pages can load directly.
