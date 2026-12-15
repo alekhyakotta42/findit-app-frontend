@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import loginPic from "./login-pic.png"; // Image for the Login page
+import loginPic from "./Login-pic.png"; // Image for the Login page
 import "./Login.css";
 
 // A simple email check: text, @, text, dot, and text.
